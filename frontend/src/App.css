@@ -990,8 +990,8 @@ a { text-decoration: none; color: inherit; }
 .hp-footer {
   background: #0d0d0d;
   border-top: 1px solid #1e1e1e;
-  margin: 0 -24px;
   padding: 60px 24px 0;
+  margin-top: 60px;
 }
 .hp-footer-top {
   display: flex;
@@ -1057,7 +1057,7 @@ a { text-decoration: none; color: inherit; }
   .hp-body { padding: 0 16px; }
   .hp-how { padding: 50px 24px; }
   .hp-cta { padding: 50px 24px; }
-  .hp-footer { margin: 0 -16px; padding: 50px 16px 0; }
+  .hp-footer { padding: 50px 16px 0; }
   .hp-how-arrow { display: none; }
 }
 

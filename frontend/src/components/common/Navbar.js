@@ -31,6 +31,7 @@ const Navbar = () => {
       {/* Desktop */}
       <div className="nav-links nav-desktop">
         <Link to="/explore">Explore</Link>
+        <Link to="/agencies">Agencies</Link>
         <Link to="/casting">Casting</Link>
         <Link to="/events">Events</Link>
         <Link to="/blog">Blog</Link>
@@ -68,6 +69,7 @@ const Navbar = () => {
         )}
         <div className="drawer-links">
           <Link to="/explore">🔍 Explore</Link>
+          <Link to="/agencies">🏢 Agencies</Link>
           <Link to="/casting">🎬 Casting Calls</Link>
           <Link to="/events">📅 Events</Link>
           <Link to="/blog">📰 Blog</Link>

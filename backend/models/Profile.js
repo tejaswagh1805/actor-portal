@@ -41,6 +41,6 @@ const profileSchema = new mongoose.Schema({
     year:        { type: String },
     description: { type: String }
   }]
-}, { timestamps: true });
+}, { timestamps: true, collection: 'Profile' });
 
 module.exports = mongoose.model('Profile', profileSchema);

@@ -28,13 +28,18 @@ export const AuthProvider = ({ children }) => {
     setUser(res.data);
   };
 
+  const setUserData = (data) => {
+    localStorage.setItem('user', JSON.stringify(data));
+    setUser(data);
+  };
+
   const logout = () => {
     localStorage.removeItem('user');
     setUser(null);
   };
 
   return (
-    <AuthContext.Provider value={{ user, register, login, logout }}>
+    <AuthContext.Provider value={{ user, register, login, logout, setUserData }}>
       {children}
     </AuthContext.Provider>
   );

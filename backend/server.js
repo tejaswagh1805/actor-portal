@@ -31,6 +31,9 @@ app.use('/api/auth',          require('./routes/authRoutes'));
 app.use('/api/profiles',      require('./routes/profileRoutes'));
 app.use('/api/reviews',       require('./routes/reviewRoutes'));
 
+// agency routes
+app.use('/api/agency', require('./routes/agencyRoutes'));
+
 // networking routes
 app.use('/api/messages',      require('./routes/messageRoutes'));
 app.use('/api/follow',        require('./routes/followRoutes'));
@@ -52,7 +55,7 @@ app.use((err, req, res, next) => {
   res.status(500).json({ message: err.message || 'Server Error' });
 });
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5001;
 const HOST = process.env.HOST || '0.0.0.0';
 server.on('error', (error) => {
   if (error.code === 'EADDRINUSE') {

@@ -24,16 +24,43 @@ const getMyProfile = async (req, res) => {
 
 const updateProfile = async (req, res) => {
   try {
-    const updates = req.body;
-    if (updates.languages && typeof updates.languages === 'string')
-      updates.languages = updates.languages.split(',').map(l => l.trim());
-    if (updates.skills && typeof updates.skills === 'string')
-      updates.skills = updates.skills.split(',').map(s => s.trim());
+    const body = req.body;
+    const setFields = {};
+
+    if (body.bio        !== undefined) setFields.bio        = body.bio;
+    if (body.age        !== undefined && body.age !== '') setFields.age = body.age;
+    if (body.gender     !== undefined && body.gender !== '') setFields.gender = body.gender;
+    if (body.nationality!== undefined) setFields.nationality = body.nationality;
+    if (body.height     !== undefined) setFields.height     = body.height;
+    if (body.weight     !== undefined) setFields.weight     = body.weight;
+    if (body.experience !== undefined) setFields.experience = body.experience;
+    if (body.isPublic   !== undefined) setFields.isPublic   = body.isPublic;
+    if (body.city       !== undefined) setFields.city       = body.city;
+
+    if (body.languages !== undefined)
+      setFields.languages = typeof body.languages === 'string'
+        ? body.languages.split(',').map(l => l.trim()).filter(Boolean)
+        : body.languages;
+
+    if (body.skills !== undefined)
+      setFields.skills = typeof body.skills === 'string'
+        ? body.skills.split(',').map(s => s.trim()).filter(Boolean)
+        : body.skills;
+
+    if (body.socialLinks && typeof body.socialLinks === 'object') {
+      ['instagram', 'twitter', 'facebook', 'imdb'].forEach(key => {
+        if (body.socialLinks[key] !== undefined)
+          setFields[`socialLinks.${key}`] = body.socialLinks[key];
+      });
+    }
+
+    if (body.awards        !== undefined) setFields.awards        = body.awards;
+    if (body.workExperience!== undefined) setFields.workExperience = body.workExperience;
 
     const profile = await Profile.findOneAndUpdate(
       { user: req.user._id },
-      { $set: updates },
-      { new: true, runValidators: true, upsert: true, setDefaultsOnInsert: true }
+      { $set: setFields },
+      { new: true, upsert: true, setDefaultsOnInsert: true }
     ).populate('user', 'name email role');
 
     res.json(profile);
@@ -128,13 +155,20 @@ const getAllProfiles = async (req, res) => {
 
 const getProfileById = async (req, res) => {
   try {
-    const profile = await Profile.findByIdAndUpdate(
-      req.params.id,
-      { $inc: { viewCount: 1 } },
-      { new: true }
-    ).populate('user', 'name email role');
-    if (!profile || !profile.isPublic)
-      return res.status(404).json({ message: 'Profile not found' });
+    const mongoose = require('mongoose');
+    const isValidId = mongoose.Types.ObjectId.isValid(req.params.id);
+    if (!isValidId) return res.status(404).json({ message: 'Profile not found' });
+
+    // try Profile _id first, then fallback to user _id
+    let profile = await Profile.findById(req.params.id).populate('user', 'name email role');
+    if (!profile) {
+      profile = await Profile.findOne({ user: req.params.id }).populate('user', 'name email role');
+    }
+    if (!profile) return res.status(404).json({ message: 'Profile not found' });
+
+    await Profile.findByIdAndUpdate(profile._id, { $inc: { viewCount: 1 } });
+    profile.viewCount = (profile.viewCount || 0) + 1;
+
     res.json(profile);
   } catch (err) {
     res.status(500).json({ message: err.message });

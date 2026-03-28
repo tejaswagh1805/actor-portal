@@ -11,7 +11,7 @@ const userSchema = new mongoose.Schema({
     required: true
   },
   isAdmin: { type: Boolean, default: false }
-}, { timestamps: true });
+}, { timestamps: true, collection: 'users' });
 
 userSchema.pre('save', async function (next) {
   if (!this.isModified('password')) return next();
