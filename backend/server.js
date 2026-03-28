@@ -35,7 +35,6 @@ app.use('/api/reviews',       require('./routes/reviewRoutes'));
 app.use('/api/agency', require('./routes/agencyRoutes'));
 
 // networking routes
-app.use('/api/messages',      require('./routes/messageRoutes'));
 app.use('/api/follow',        require('./routes/followRoutes'));
 app.use('/api/notifications', require('./routes/notificationRoutes'));
 

@@ -32,7 +32,7 @@ const EditProfile = () => {
     languages: '', skills: '', experience: '',
     socialLinks: { instagram: '', twitter: '', facebook: '', imdb: '' },
     isPublic: true,
-    city: ''
+    city: '', phone: ''
   });
   const [profileImage, setProfileImage] = useState('');
   const [avatarFile, setAvatarFile]     = useState(null);
@@ -61,7 +61,8 @@ const EditProfile = () => {
         experience: p.experience || '',
         socialLinks: p.socialLinks || { instagram: '', twitter: '', facebook: '', imdb: '' },
         isPublic: p.isPublic !== false,
-        city: p.city || ''
+        city: p.city || '',
+        phone: p.phone || ''
       });
       setProfileImage(p.profileImage || '');
       setGallery(p.gallery || []);
@@ -301,6 +302,10 @@ const EditProfile = () => {
             <div className="form-group">
               <label>City</label>
               <input name="city" value={form.city} onChange={handleChange} placeholder="e.g. Mumbai" />
+            </div>
+            <div className="form-group">
+              <label>Phone <span className="hint">(visible on your profile)</span></label>
+              <input name="phone" value={form.phone} onChange={handleChange} placeholder="+91 98765 43210" />
             </div>
             <div className="form-group">
               <label>Height</label>

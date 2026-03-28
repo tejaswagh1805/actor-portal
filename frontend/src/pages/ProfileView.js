@@ -10,6 +10,42 @@ const BOOKMARKS_KEY = 'ap_bookmarks';
 const getBookmarks  = () => { try { return JSON.parse(localStorage.getItem(BOOKMARKS_KEY)) || []; } catch { return []; } };
 const saveBookmarks = (list) => localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(list));
 
+// ── Contact Info Section ──────────────────────────────────
+const ContactInfo = ({ profile }) => (
+  <section className="profile-section">
+    <h3>📬 Contact Details</h3>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+      {profile.user?.email && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <span style={{ fontSize: '1.2rem' }}>✉️</span>
+          <div>
+            <span style={{ color: '#888', fontSize: '0.78rem', display: 'block' }}>Email</span>
+            <a href={`mailto:${profile.user.email}`} style={{ color: '#e50914', fontSize: '0.95rem' }}>{profile.user.email}</a>
+          </div>
+        </div>
+      )}
+      {profile.phone && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <span style={{ fontSize: '1.2rem' }}>📞</span>
+          <div>
+            <span style={{ color: '#888', fontSize: '0.78rem', display: 'block' }}>Phone</span>
+            <a href={`tel:${profile.phone}`} style={{ color: '#e50914', fontSize: '0.95rem' }}>{profile.phone}</a>
+          </div>
+        </div>
+      )}
+      {profile.city && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <span style={{ fontSize: '1.2rem' }}>📍</span>
+          <div>
+            <span style={{ color: '#888', fontSize: '0.78rem', display: 'block' }}>Location</span>
+            <span style={{ color: '#e0e0e0', fontSize: '0.95rem' }}>{profile.city}</span>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+);
+
 // ── Image Carousel ───────────────────────────────────────
 const Carousel = ({ images }) => {
   const [idx, setIdx] = useState(0);
@@ -70,57 +106,7 @@ const StarDisplay = ({ rating, total }) => (
   </div>
 );
 
-// ── Contact Modal ─────────────────────────────────────────
-const ContactModal = ({ profile, onClose }) => {
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [sent, setSent] = useState(false);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const subject = encodeURIComponent(`Inquiry for ${profile.user?.name} via ActorPortal`);
-    const body    = encodeURIComponent(`Hi ${profile.user?.name},\n\n${form.message}\n\nFrom: ${form.name}\nEmail: ${form.email}`);
-    window.open(`mailto:${profile.user?.email}?subject=${subject}&body=${body}`);
-    setSent(true);
-    toast.success('Opening your email client...');
-  };
-
-  return (
-    <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-box" onClick={e => e.stopPropagation()}>
-        <div className="modal-header">
-          <h3>Contact {profile.user?.name}</h3>
-          <button className="modal-close" onClick={onClose}>✕</button>
-        </div>
-        {sent ? (
-          <div className="modal-success">
-            <span>✅</span>
-            <p>Your email client has been opened with the message pre-filled!</p>
-            <button className="btn-primary" onClick={onClose}>Close</button>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit}>
-            <div className="form-group">
-              <label>Your Name</label>
-              <input required placeholder="Your full name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
-            </div>
-            <div className="form-group">
-              <label>Your Email</label>
-              <input required type="email" placeholder="your@email.com" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
-            </div>
-            <div className="form-group">
-              <label>Message</label>
-              <textarea required rows={4} placeholder={`Write your message to ${profile.user?.name}...`} value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} />
-            </div>
-            <div className="modal-actions">
-              <button type="submit" className="btn-primary">Send Message 📨</button>
-              <button type="button" className="btn-secondary" onClick={onClose}>Cancel</button>
-            </div>
-          </form>
-        )}
-      </div>
-    </div>
-  );
-};
 
 // ── Main ──────────────────────────────────────────────────
 const ProfileView = () => {
@@ -128,7 +114,6 @@ const ProfileView = () => {
   const { user: authUser }            = useAuth();
   const [profile, setProfile]         = useState(null);
   const [loading, setLoading]         = useState(true);
-  const [showContact, setShowContact] = useState(false);
   const [bookmarked, setBookmarked]   = useState(false);
   const [followData, setFollowData]   = useState({ isFollowing: false, followers: 0 });
 
@@ -317,9 +302,7 @@ const ProfileView = () => {
           )}
 
           <div className="profile-actions">
-            {!isOwnProfile && (
-              <button className="pv-btn pv-btn-contact" onClick={() => setShowContact(true)}>📨 Contact</button>
-            )}
+
             {!isOwnProfile && authUser && (
               <button className={`pv-btn ${followData.isFollowing ? 'pv-btn-following' : 'pv-btn-follow'}`} onClick={handleFollow}>
                 {followData.isFollowing ? '✓ Following' : '+ Follow'}
@@ -335,6 +318,8 @@ const ProfileView = () => {
 
       {/* existing sections — untouched */}
       {bio && <section className="profile-section"><h3>About</h3><p>{bio}</p></section>}
+
+      {!isOwnProfile && <ContactInfo profile={profile} />}
 
       {skills?.length > 0 && (
         <section className="profile-section">
@@ -511,7 +496,6 @@ const ProfileView = () => {
         </div>
       )}
 
-      {showContact && <ContactModal profile={profile} onClose={() => setShowContact(false)} />}
     </div>
   );
 };

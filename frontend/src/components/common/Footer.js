@@ -23,12 +23,6 @@ const Footer = () => (
           <Link to="/register">Directors</Link>
           <Link to="/register">Writers</Link>
         </div>
-        <div className="hp-footer-col">
-          <h4>Contact</h4>
-          <span>support@actorportal.in</span>
-          <span>+91 98765 43210</span>
-          <span>Mumbai, India</span>
-        </div>
       </div>
     </div>
     <div className="hp-footer-bottom">

@@ -36,6 +36,7 @@ const updateProfile = async (req, res) => {
     if (body.experience !== undefined) setFields.experience = body.experience;
     if (body.isPublic   !== undefined) setFields.isPublic   = body.isPublic;
     if (body.city       !== undefined) setFields.city       = body.city;
+    if (body.phone      !== undefined) setFields.phone      = body.phone;
 
     if (body.languages !== undefined)
       setFields.languages = typeof body.languages === 'string'

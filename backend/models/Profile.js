@@ -29,6 +29,7 @@ const profileSchema = new mongoose.Schema({
   totalReviews: { type: Number, default: 0 },
   viewCount:    { type: Number, default: 0 },
   city:         { type: String, default: '' },
+  phone:        { type: String, default: '' },
   awards: [{
     title:       { type: String, required: true },
     year:        { type: String },
